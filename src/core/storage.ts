@@ -1,3 +1,4 @@
+import { sanitizeFlush } from '../domain/flush'
 import { meta } from './workspace'
 import type { State } from './types'
 
@@ -8,7 +9,7 @@ export function readState(): State | undefined {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
     if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    return { ...data, flush: sanitizeFlush(data.flush) }
   } catch {
     return undefined
   }

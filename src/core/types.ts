@@ -1,6 +1,16 @@
 export type InputValue = string | number
 export type Field = { key: string; label: string; type: 'number' | 'text' | 'select'; unit?: string; min?: number; max?: number; step?: number; options?: string[] }
-export type Item = { id: string; name: string; group: string; values: Record<string, InputValue>; note: string }
+export type Item = {
+  id: string
+  name: string
+  group: string
+  values: Record<string, InputValue>
+  note: string
+  branch?: string
+  position?: CupPosition
+  minutes?: number
+  sampleAt?: string
+}
 export type Scenario = { name: string; description: string; values: Record<string, InputValue> }
 export type Tone = 'good' | 'warn' | 'neutral'
 export type Finding = { id: string; title: string; detail: string; value: string; tone: Tone }
@@ -16,4 +26,42 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+
+export type CupPosition = 'head' | 'tail'
+export type CupSample = {
+  id: string
+  roundId: string
+  branch: string
+  position: CupPosition
+  ml: number
+  minutes: number
+  startAt: string
+  enteredAt: string
+}
+export type FlushRoundState = {
+  pipeAt: string
+  plannedOpen: string
+  opened: string
+  openedAt: string
+  openedRecommendation: string
+  note: string
+  updatedAt: string
+}
+export type FlushTicket = {
+  id: string
+  roundId: string
+  at: string
+  note: string
+  recommended: string
+  pipeAt: string
+  opened: string
+  sampleIds: string[]
+}
+export type FlushState = {
+  activeRound: string
+  nowMinute: number
+  roundStates: Record<string, FlushRoundState>
+  samples: CupSample[]
+  tickets: FlushTicket[]
+}
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; flush: FlushState; role: Role }

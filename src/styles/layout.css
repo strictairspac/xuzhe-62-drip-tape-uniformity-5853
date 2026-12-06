@@ -75,3 +75,33 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
   .filters { grid-template-columns: 1fr 1fr; }
   .filters small { grid-column: 1 / -1; }
 }
+
+.handoff-board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 14px; }
+.handoff-card { background: var(--panel); padding: 20px; display: grid; align-content: start; gap: 7px; min-width: 0; }
+.handoff-card > strong { font: 600 clamp(20px,2.1vw,30px) var(--code); color: var(--accent); overflow-wrap: anywhere; }
+.handoff-card p { margin: 0; font-size: 13px; }
+.handoff-card .pill { justify-self: start; margin-top: 4px; }
+.card-label { font: 600 12px var(--code); letter-spacing: .04em; color: var(--muted); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.resume-note { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--panel-strong); padding: 12px 15px; margin: 0 0 20px; font-size: 13px; }
+.resume-note strong { color: var(--fg); }
+.panel-title { justify-content: space-between; margin-bottom: 10px; }
+.panel-title h2 { margin-bottom: 0; }
+.clock-row { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 16px; align-items: center; margin-bottom: 11px; }
+.clock-face { font: 600 clamp(27px,3vw,40px) var(--code); color: var(--accent); font-variant-numeric: tabular-nums; }
+.clock-actions { margin-bottom: 13px; }
+.clock-actions small { flex-basis: 100%; }
+.callout { border-left: 3px solid var(--good); background: var(--panel-strong); padding: 10px 13px; font-size: 13px; margin: 10px 0 0; }
+.callout.warn { border-left-color: var(--warn); }
+.hint-line { font-size: 13px; margin-bottom: 11px; }
+.cup-form { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; align-items: end; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cup-form .app-button { grid-column: 1 / -1; justify-self: start; }
+.threshold-value { font-size: 15px; color: var(--fg); }
+.threshold-value strong { font: 600 clamp(23px,2.4vw,32px) var(--code); color: var(--warn); }
+.branch-table { display: grid; gap: 7px; margin: 12px 0; }
+.branch-row { display: grid; grid-template-columns: minmax(52px,92px) minmax(40px,1fr) max-content; gap: 9px; align-items: center; font-size: 12px; }
+.branch-row output { font: 600 12px var(--code); }
+.flow-line { font-size: 12px; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.ticket-list { display: grid; gap: 4px; margin-top: 11px; padding-top: 11px; border-top: 1px solid var(--line); }
+@media (max-width: 980px) { .handoff-board { grid-template-columns: 1fr; } .cup-form { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 720px) { .clock-row { grid-template-columns: 1fr; } }
